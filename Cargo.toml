@@ -1,0 +1,21 @@
+[package]
+name = "eudora-spelling"
+version = "1.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = ["Planet Networks"]
+description = "Adds the words classic Eudora's spell checker learned to Windows' own spelling dictionary"
+repository = "https://github.com/robertlboyle/eudora-spelling"
+publish = false
+
+# One small program for x64 and 32-bit Windows: Windows' own dialogs (no web view), Windows' own
+# spell checker, and no library but `windows`.
+[[bin]]
+name = "eudora-spelling"
+path = "src/main.rs"
+
+[target."cfg(windows)".dependencies]
+windows = { version = "=0.62.2", features = ["Win32_Foundation", "Win32_Globalization", "Win32_System_Com", "Win32_System_Console", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.release]
+strip = true
